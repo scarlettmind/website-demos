@@ -35,7 +35,7 @@ nav a:hover,footer a:hover{text-decoration:underline}
 .btn,.under{display:inline-flex;justify-content:center;gap:8px;font-size:14px;line-height:1.3;font-weight:500;width:fit-content}
 .btn{min-height:49px;padding:0 26px;border-radius:32px;color:#fff;background:var(--ink);transition:background .2s}
 .btn:hover{background:#225778}
-.locate{min-height:42px;padding:0 20px}
+.locate{min-height:50px;padding:0 27px 0 23px;gap:10px;font-size:16px;font-weight:600;white-space:nowrap;box-shadow:0 3px 9px #12385424}.locate svg{width:23px;height:23px;color:#ffda98}
 .under{border-bottom:1px solid;padding:5px 0 3px;transition:color .2s}
 .under:hover{color:#2a698c}
 .actions{gap:26px;flex-wrap:wrap}
@@ -62,12 +62,12 @@ nav a:hover,footer a:hover{text-decoration:underline}
 .prev svg{transform:rotate(180deg)}
 .rail{display:flex;gap:16px;overflow:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:8px 6px;margin:14px -6px 3px}
 .rail::-webkit-scrollbar{display:none}
-.option{text-align:left;display:block;scroll-snap-align:start;flex:0 0 calc((100% - 64px)/5);font-size:15px;line-height:1.45}
+.option{text-align:left;display:block;align-self:flex-start;scroll-snap-align:start;flex:0 0 calc((100% - 48px)/4);font-size:15px;line-height:1.45}
 .tile{display:block;aspect-ratio:1.56;background:#f0f2f2;overflow:hidden;border-radius:8px;position:relative;margin-bottom:11px}
-.tile img{width:100%;height:100%;object-fit:contain;transform:scale(1.36);transition:.4s}
-.option:hover img{transform:scale(1.45)}
+.tile img{width:100%;height:100%;object-fit:contain;transform:scale(var(--zoom,1.28));transition:transform .35s}.tile[data-sku="330"],.tile[data-sku="ibk"]{--zoom:1.04}.tile[data-sku="5040"]{--zoom:1.42}.tile[data-sku="9cell_cover"]{--zoom:1.12}
+@media(hover:hover){.option:hover img{transform:scale(calc(var(--zoom,1.28) + .06))}}
 .tile:after{content:'+';display:grid;place-items:center;background:#ffffffd9;border-radius:50%;width:27px;height:27px;position:absolute;right:9px;bottom:9px;font-size:19px;font-weight:300}
-.option b{display:block;font-weight:500}
+.option b{display:block;line-height:1.35;font-weight:500;text-wrap:pretty;margin-bottom:3px}
 .option small{font-size:14px}
 .experiences{background:var(--warm);padding:var(--gap) 0}
 .duo,.questions{display:grid;grid-template-columns:1fr 1fr;gap:3.6%}
@@ -125,7 +125,7 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:1080px){
 .wrap{width:89%}.focus{gap:4%}.variant{font-size:13px}#variants{gap:6px}
 
-.option{flex-basis:calc((100% - 48px)/4)}.shop .actions{gap:12px}
+.shop .actions{gap:12px}
 }
 @media(max-width:880px){
 :root{--nav:64px}.nav{gap:20px}.burger{display:grid;place-items:center;width:32px;height:40px}
@@ -140,8 +140,8 @@ h1{font-size:clamp(52px,7.45vw,68px)}.actions{gap:18px}
 }
 @media(max-width:720px){
 :root{--nav:62px;--gap:38px}
-body{font-size:15px}.nav{gap:13px}.nav .logo{width:94px}.locate{font-size:13px;padding:0 14px;min-height:37px;gap:5px}
-.locate svg{width:16px}.wrap{width:89%}
+body{font-size:15px}.nav{gap:13px}.nav .logo{width:94px}.locate{font-size:14px;padding:0 18px 0 14px;min-height:44px;gap:7px}
+.locate svg{width:20px;height:20px}.wrap{width:89%}
 
 .eyebrow{font-size:10px;margin-bottom:11px}
 h1{font-size:clamp(46px,12.8vw,67px);line-height:.99}
@@ -153,7 +153,7 @@ h1{font-size:clamp(46px,12.8vw,67px);line-height:.99}
 .product-copy{display:contents}.focus{gap:0}.focus h2,.questions h2{font-size:38px}.price{margin:12px 0 16px;font-size:20px}
 .cutaway{grid-row:4;margin-bottom:17px}.mini-title{margin-top:18px}.variant{gap:8px;padding:5px 8px 5px 4px}.variant img{max-width:60px}
 .fill-note{margin-bottom:10px}.product-copy>.under{justify-self:start}
-.line{gap:12px}.slide{gap:6px}.circle{width:36px;height:36px}.rail{gap:12px}.option{flex-basis:43%}.tile{aspect-ratio:1.21}.tile img{transform:scale(1.17)}.tile:after{width:21px;height:21px;right:5px;bottom:5px;font-size:16px}.option b{font-size:14px}.option small{font-size:13px}
+.line{gap:12px}.slide{gap:6px}.circle{width:36px;height:36px}.rail{gap:12px}.option{flex-basis:43%}.tile{aspect-ratio:1.21}.tile{--zoom:1.12}.tile[data-sku="5040"]{--zoom:1.22}.tile[data-sku="9cell_cover"]{--zoom:1.05}.tile:after{width:21px;height:21px;right:5px;bottom:5px;font-size:16px}.option b{font-size:14px}.option small{font-size:13px}
 .duo{gap:38px}.visual{margin-bottom:19px}.duo p{margin:9px 0 10px}.start span{width:45px;height:45px}
 #stores h2{font-size:34px}#nearest{font-size:13px;gap:5px}.locator{margin-top:18px}.shop{padding:18px 0}.shop .store-name{font-size:23px}
 .shop .actions{gap:18px}.shop p{font-size:13px}
@@ -302,6 +302,12 @@ footer .wrap{gap:16px;flex-wrap:wrap;font-size:11px}footer .logo{width:76px}
 }
 @media(max-width:375px){.note{font-size:12px}.note:before{width:4.2vw}.showroom[data-scene="2"] .pad-choice span{font-size:11px}}
 
+#nearest{min-height:44px;padding:0 16px;border:1px solid #91a7b5;border-radius:40px;font-weight:500;white-space:nowrap}
+#nearest:hover{background:#eef3f6;border-color:currentColor}
+#fitting strong,#fit strong{color:var(--ink);font-weight:600}
+#fitting strong{display:block;margin-bottom:3px}
+@media(max-width:720px){#nearest{padding:0 11px}.option b{min-height:2.7em}.tile:after{right:6px;bottom:6px}}
+@media(max-width:370px){#nearest{padding:0 8px;font-size:12px}#nearest svg{width:15px}.locate{padding:0 14px 0 11px}}
 </style>
 </head>
 <body id="top">
@@ -317,7 +323,7 @@ footer .wrap{gap:16px;flex-wrap:wrap;font-size:11px}footer .logo{width:76px}
 <header><div class="wrap nav">
 <a class="logo" href="#top" aria-label="LOFTY home"><img src="img/lofty_logo.svg" alt="LOFTY"></a>
 <nav id="pages"><a href="#pillows">Our pillows</a><a href="#fitting">In-store fitting</a><a href="#packing">Packing guide</a><a href="#faq">FAQ</a></nav>
-<a class="btn locate" href="#stores"><svg><use href="#pin"/></svg>Find a store</a>
+<a class="btn locate" href="#stores"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M21 10c0 6-9 13-9 13S3 16 3 10a9 9 0 1 1 18 0ZM15.5 10a3.5 3.5 0 1 0-7 0 3.5 3.5 0 1 0 7 0Z"/></svg>Find a store</a>
 <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="pages"><svg><use href="#menu"/></svg></button>
 </div></header>
 <main id="main">
@@ -377,17 +383,17 @@ footer .wrap{gap:16px;flex-wrap:wrap;font-size:11px}footer .logo{width:76px}
 <div class="cutaway"><img src="img/9cell-sleep-angle.webp" loading="lazy" alt="A guest resting on a LOFTY 9-Cell Pillow"><button id="to-height" type="button"><svg viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8l10-5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>Adjust the inserts</button></div>
 </div>
 <div id="collection">
-<div class="line"><h3>Explore the 5-Cell range</h3>
-<div class="slide"><button class="circle prev" aria-label="Previous pillows"><svg><use href="#next"/></svg></button><button class="circle more" aria-label="Next pillows"><svg><use href="#next"/></svg></button></div></div>
-<div class="rail" aria-label="5-Cell options"><a href="https://lofty.co.jp/products/5040" class="option"><span class="tile"><img alt="" src="img/5040.webp"></span><b>Elastic Pipe</b><small>¥30,800</small></a><a href="https://lofty.co.jp/products/5ovl" class="option"><span class="tile"><img alt="" src="img/5ovl.webp"></span><b>Oval Core</b><small>¥30,800</small></a><a href="https://lofty.co.jp/products/5cub" class="option"><span class="tile"><img alt="" src="img/5cub.webp"></span><b>Cube</b><small>¥30,800</small></a><a href="https://lofty.co.jp/products/5esc" class="option"><span class="tile"><img alt="" src="img/5esc.webp"></span><b>Escargot</b><small>¥27,500</small></a><a href="https://lofty.co.jp/products/5020" class="option"><span class="tile"><img alt="" src="img/5020.webp"></span><b>Fiber Ball</b><small>¥27,500</small></a><a href="https://lofty.co.jp/products/5sf010" class="option"><span class="tile"><img alt="" src="img/5sf010.webp"></span><b>Sofit</b><small>¥27,500</small></a></div>
+<div class="line"><h3>Explore more products</h3>
+<div class="slide"><button class="circle prev" aria-label="Previous products"><svg><use href="#next"/></svg></button><button class="circle more" aria-label="Next products"><svg><use href="#next"/></svg></button></div></div>
+<div class="rail" aria-label="More LOFTY products"><a href="https://lofty.co.jp/products/5040" class="option"><span class="tile" data-sku="5040"><img alt="" src="img/5040.webp"></span><b>5-Cell Pillow</b><small>¥30,800</small></a><a href="https://lofty.co.jp/products/330" class="option"><span class="tile" data-sku="330"><img alt="" src="img/330.webp"></span><b>S-Shaped Body Pillow</b><small>¥34,100</small></a><a href="https://lofty.co.jp/products/shoulder_stretch" class="option"><span class="tile" data-sku="shoulder_stretch"><img alt="" src="img/shoulder_stretch.webp"></span><b>Shoulder Stretch Pillow</b><small>¥14,850</small></a><a href="https://lofty.co.jp/products/ibk" class="option"><span class="tile" data-sku="ibk"><img alt="" src="img/ibk.webp"></span><b>U-Shaped Body Pillow</b><small>¥41,800</small></a><a href="https://lofty.co.jp/products/awin" class="option"><span class="tile" data-sku="awin"><img alt="" src="img/awin.webp"></span><b>LOFTY × airweave Pillow</b><small>¥14,300</small></a><a href="https://lofty.co.jp/products/9cell_cover" class="option"><span class="tile" data-sku="9cell_cover"><img alt="" src="img/9cell_cover.webp"></span><b>9-Cell Knit Pillowcase</b><small>¥6,050</small></a></div>
 <small>Prices include tax. Selection varies by store.</small>
 </div>
 </section>
 <section class="experiences"><div class="wrap duo">
 <article id="fitting">
 <button class="visual" data-dialog="fit" aria-label="See the fitting steps"><img class="photo" src="img/measurement-together.webp" alt="A LOFTY specialist using a handheld gauge to measure the curve of a guest’s neck at the LOFTY counter"></button>
-<div class="eyebrow">In store</div><h3>Your one-minute neck check</h3>
-<p>We measure the curve of your neck, then let you try different heights and fillings on a bed.</p>
+<div class="eyebrow">In store</div><h3>1-Minute Pillow Fitting</h3>
+<p><strong>No appointment needed.</strong> We measure the curve of your neck in about a minute. Then try different pillow heights and fillings at your own pace.</p>
 <button class="under" data-dialog="fit">See the fitting steps</button>
 </article>
 <article id="packing">
@@ -397,14 +403,14 @@ footer .wrap{gap:16px;flex-wrap:wrap;font-size:11px}footer .logo{width:76px}
 <button class="under" data-dialog="pack">Watch the packing guide</button>
 </article></div></section>
 <section class="wrap section" id="stores">
-<div class="line"><h2>Find a store</h2><button id="nearest" class="under"><svg><use href="#aim"/></svg>Use my location</button></div>
+<div class="line"><h2>Find a store</h2><button id="nearest" class="under"><svg><use href="#aim"/></svg>Stores near me</button></div>
 <p id="status" role="status"></p>
 <div class="locator"><div class="list"><div class="cities" role="group" aria-label="Select city"><button aria-pressed="true">Tokyo</button><button aria-pressed="false">Osaka</button></div><div id="shops"><div class="shop"><strong>Tokyo · Matsuya Ginza · 6F</strong><p style="margin-left:0">3-6-1 Ginza, Chuo-ku · <a class="under" href="https://www.google.com/maps/dir/?api=1&amp;destination=Matsuya%20Ginza%20Tokyo%20Japan&amp;destination_place_id=ChIJ72gAvQaLGGAR3nxkYIkZWkc">Google Maps</a></p></div><div class="shop"><strong>Tokyo · Isetan Shinjuku · 5F</strong><p style="margin-left:0">3-14-1 Shinjuku, Shinjuku-ku · <a class="under" href="https://www.google.com/maps/dir/?api=1&amp;destination=Isetan%20Shinjuku%20Tokyo%20Japan&amp;destination_place_id=ChIJr26tC2KNGGARYSlzya5nG28">Google Maps</a></p></div><div class="shop"><strong>Osaka · Osaka Takashimaya · 6F</strong><p style="margin-left:0">5-1-5 Namba, Chuo-ku · <a class="under" href="https://www.google.com/maps/dir/?api=1&amp;destination=Osaka%20Takashimaya%20Osaka%20Japan&amp;destination_place_id=ChIJzevdkWznAGARBkvD73GHXG0">Google Maps</a></p></div><div class="shop"><strong>Osaka · Hankyu Umeda · 8F</strong><p style="margin-left:0">8-7 Kakudacho, Kita-ku · <a class="under" href="https://www.google.com/maps/dir/?api=1&amp;destination=Hankyu%20Umeda%20Osaka%20Japan&amp;destination_place_id=ChIJlQ_TW5LmAGARzv4fRVulQnA">Google Maps</a></p></div></div></div>
 </div>
 </section>
 <section class="wrap questions" id="faq">
 <div><div class="eyebrow">FAQ</div><h2>Good to know</h2></div>
-<div><div class="categories" role="group" aria-label="Question category"><button aria-pressed="true">Travel</button><button aria-pressed="false">In store</button><button aria-pressed="false">Pillow care</button><button aria-pressed="false">About</button></div><div class="answers"><details><summary>Can I take my pillow on the plane?</summary><p>Check your airline’s cabin bag size, weight and item limits. A pillow carried separately may count as an extra item. If in doubt, pack it inside your luggage or ask your airline before you fly.</p></details><details><summary>Will the 9-Cell fit in my suitcase?</summary><p>The assembled pillow measures 75 × 42 cm. The upper cushion comes apart in five groups, so you can use gaps in your bag. Allow extra room for the mesh cover and flat airfiber® inserts. </p></details><details><summary>How do I put it back together?</summary><p>Use your photo of the layout. Put the two side groups on the outside and the three smaller groups down the middle. Retie the cushions, return the inserts to their original pockets and close the cover. Follow the instructions supplied with your model.</p></details><details><summary>Do I need to book a fitting?</summary><p>Walk-ins depend on staff availability. Allow more time than the one-minute neck check to try pillows. For an online appointment, check the store page at least two days ahead. For today or tomorrow, call the store. <a href="#stores">Find your store</a></p></details><details><summary>Can I get help in English?</summary><p>English support varies by counter and shift. Call ahead to check availability or show the specialist the pillow and filling you like on this page.</p></details><details><summary>Can visitors shop tax-free?</summary><p>Bring your original passport and ask the department store about eligibility and its refund process before paying. Follow the store’s instructions for any departure checks.</p></details><details><summary>Can I wash my pillow?</summary><p>Check the care label for your specific filling. Separate the 9-Cell cover, cushion groups and inserts first. For washable parts, use the method shown on the label. Avoid twisting the filling.</p></details><details><summary>How should I dry it?</summary><p>Let washed parts dry completely in a well-ventilated spot in the shade. Keep the airfiber® inserts away from high heat. Avoid tumble dryers and heated bedding dryers.</p></details><details><summary>How do I lower the center?</summary><p>Open the cover and take the middle insert out of the base. Keep it in a safe place so you can restore the height. </p></details><details><summary>When did LOFTY start?</summary><p>LOFTY began in Japan in 1928. In 1996, it opened a specialist pillow shop where customers could have their neck measured and try a pillow fitted to them.</p></details><details><summary>What is the difference between 9-Cell and 5-Cell?</summary><p>The 9-Cell combines nine cushioned sections with five removable airfiber® inserts for adjusting height. The 5-Cell range offers five sections in several shapes, sizes and fillings. Try both on your back and side.</p></details><details><summary>Can I buy one as a gift?</summary><p>If the recipient cannot come in for a fitting, tell the specialist how they usually sleep and what pillow they use now. Ask the counter about exchanges before you buy.</p></details></div></div>
+<div><div class="categories" role="group" aria-label="Question category"><button aria-pressed="true">Travel</button><button aria-pressed="false">In store</button><button aria-pressed="false">Pillow care</button><button aria-pressed="false">About</button></div><div class="answers"><details><summary>Can I take my pillow on the plane?</summary><p>Check your airline’s cabin bag size, weight and item limits. A pillow carried separately may count as an extra item. If in doubt, pack it inside your luggage or ask your airline before you fly.</p></details><details><summary>Will the 9-Cell fit in my suitcase?</summary><p>The assembled pillow measures 75 × 42 cm. The upper cushion comes apart in five groups, so you can use gaps in your bag. Allow extra room for the mesh cover and flat airfiber® inserts. </p></details><details><summary>How do I put it back together?</summary><p>Use your photo of the layout. Put the two side groups on the outside and the three smaller groups down the middle. Retie the cushions, return the inserts to their original pockets and close the cover. Follow the instructions supplied with your model.</p></details><details><summary>Do I need to book a fitting?</summary><p>No appointment needed for a neck measurement at these four stores. You may need to wait if a specialist is busy. Allow extra time to try pillows. If you prefer to book ahead, visit the store page or call the counter. <a href="#stores">Find your store</a></p></details><details><summary>Can I get help in English?</summary><p>English support varies by counter and shift. Call ahead to check availability or show the specialist the pillow and filling you like on this page.</p></details><details><summary>Can visitors shop tax-free?</summary><p>Bring your original passport and ask the department store about eligibility and its refund process before paying. Follow the store’s instructions for any departure checks.</p></details><details><summary>Can I wash my pillow?</summary><p>Check the care label for your specific filling. Separate the 9-Cell cover, cushion groups and inserts first. For washable parts, use the method shown on the label. Avoid twisting the filling.</p></details><details><summary>How should I dry it?</summary><p>Let washed parts dry completely in a well-ventilated spot in the shade. Keep the airfiber® inserts away from high heat. Avoid tumble dryers and heated bedding dryers.</p></details><details><summary>How do I lower the center?</summary><p>Open the cover and take the middle insert out of the base. Keep it in a safe place so you can restore the height. </p></details><details><summary>When did LOFTY start?</summary><p>LOFTY began in Japan in 1928. In 1996, it opened a specialist pillow shop where customers could have their neck measured and try a pillow fitted to them.</p></details><details><summary>What is the difference between 9-Cell and 5-Cell?</summary><p>The 9-Cell combines nine cushioned sections with five removable airfiber® inserts for adjusting height. The 5-Cell range offers five sections in several shapes, sizes and fillings. Try both on your back and side.</p></details><details><summary>Can I buy one as a gift?</summary><p>If the recipient cannot come in for a fitting, tell the specialist how they usually sleep and what pillow they use now. Ask the counter about exchanges before you buy.</p></details></div></div>
 </section></main>
 <footer><div class="wrap"><a class="logo" href="#top" aria-label="Back to top"><img src="img/lofty_logo.svg" alt="LOFTY"></a><span>© LOFTY Co., Ltd.</span><a href="https://lofty.co.jp/" target="_blank" rel="noopener">LOFTY Japan</a></div></footer>
 <dialog id="pack" aria-labelledby="packtitle">
@@ -415,7 +421,7 @@ footer .wrap{gap:16px;flex-wrap:wrap;font-size:11px}footer .logo{width:76px}
 </dialog>
 <dialog id="fit" aria-labelledby="fittitle"><button class="x circle" aria-label="Close"><svg><use href="#close"/></svg></button>
 <div class="fit-image"><img src="img/measurement.webp" alt="A close view of the handheld gauge used to measure the curve of the neck"></div>
-<div class="pad"><h3 id="fittitle">A fitting at LOFTY</h3>
+<div class="pad"><h3 id="fittitle">1-Minute Pillow Fitting</h3><p><strong>No appointment needed.</strong> Please allow extra time to try pillows.</p>
 <ol><li><b>Measure.</b> Relax your shoulders while a specialist checks the curve of your neck. This takes about a minute.</li>
 <li><b>Try.</b> Lie on your back, then turn onto your side. Compare heights and fillings at your own pace.</li>
 <li><b>Adjust.</b> Ask the specialist to show you how to change the height and put the pillow back together at home.</li></ol>
@@ -424,7 +430,7 @@ footer .wrap{gap:16px;flex-wrap:wrap;font-size:11px}footer .logo{width:76px}
 <button class="x circle" aria-label="Close"><svg><use href="#close"/></svg></button><div class="large-product"><img alt=""></div>
 <div class="pad"><div class="eyebrow"></div><h3 id="modeltitle"></h3><p class="model-info"></p><p class="model-price"></p><div class="actions"><a class="btn" href="#stores">Find a store</a><a class="under official" target="_blank" rel="noopener">Product page (JP)</a></div></div></dialog>
 <script>const $=(q,root=document)=>root.querySelector(q), $$=(q,root=document)=>Array.from(root.querySelectorAll(q));
-const models=[{"id":"9010","name":"9-Cell Pillow","fill":"Cushion Fiber × airfiber®","priceJPYTaxIncluded":49500,"size":"75 × 42 cm","description":"Soft cushioning with gentle rebound.","product":"https://lofty.co.jp/products/9010","img":"img/9010.webp"},{"id":"9040","name":"9-Cell Pillow","fill":"Elastic Pipe × airfiber®","priceJPYTaxIncluded":49500,"size":"75 × 42 cm","description":"Springy support that follows the shape of your head.","product":"https://lofty.co.jp/products/9040","img":"img/9040.webp"},{"id":"5040","name":"5-Cell Pillow","fill":"Elastic Pipe","priceJPYTaxIncluded":30800,"size":"63 × 43 cm","description":"A springy feel with a soft touch.","product":"https://lofty.co.jp/products/5040","img":"img/5040.webp"},{"id":"5ovl","name":"5-Cell Pillow · Oval Core","fill":"Fiber Ball","priceJPYTaxIncluded":30800,"size":"68 × 48 cm","description":"A soft outer pad wraps around the five-cell core.","product":"https://lofty.co.jp/products/5ovl","img":"img/5ovl.webp"},{"id":"5cub","name":"5-Cell Pillow · Cube","fill":"Cushion Fiber","priceJPYTaxIncluded":30800,"size":"60 × 40 cm","description":"A compact pillow with a gentle bounce.","product":"https://lofty.co.jp/products/5cub","img":"img/5cub.webp"},{"id":"5esc","name":"5-Cell Pillow · Escargot","fill":"Soft Pipe","priceJPYTaxIncluded":27500,"size":"77 × 43 cm","description":"A wider shape with recesses for your ears when you sleep on your side.","product":"https://lofty.co.jp/products/5esc","img":"img/5esc.webp"},{"id":"5020","name":"5-Cell Pillow","fill":"Fiber Ball","priceJPYTaxIncluded":27500,"size":"63 × 43 cm","description":"A soft, fluffy feel in a classic shape.","product":"https://lofty.co.jp/products/5020","img":"img/5020.webp"},{"id":"5sf010","name":"5-Cell Pillow · Sofit","fill":"Fiber Ball","priceJPYTaxIncluded":27500,"size":"60 × 40 cm","description":"An extra-low profile with a soft feel.","product":"https://lofty.co.jp/products/5sf010","img":"img/5sf010.webp"}];
+const models=[{"id":"9010","name":"9-Cell Pillow","fill":"Cushion Fiber × airfiber®","priceJPYTaxIncluded":49500,"size":"75 × 42 cm","description":"Soft cushioning with gentle rebound.","product":"https://lofty.co.jp/products/9010","img":"img/9010.webp"},{"id":"9040","name":"9-Cell Pillow","fill":"Elastic Pipe × airfiber®","priceJPYTaxIncluded":49500,"size":"75 × 42 cm","description":"Springy support that follows the shape of your head.","product":"https://lofty.co.jp/products/9040","img":"img/9040.webp"},{"id":"5040","name":"5-Cell Pillow","fill":"Elastic Pipe","priceJPYTaxIncluded":30800,"size":"63 × 43 cm","description":"Five separate sections keep the springy filling in place as you turn from your back to your side.","product":"https://lofty.co.jp/products/5040","img":"img/5040.webp"},{"id":"330","name":"S-Shaped Body Pillow","fill":"LBP-330","priceJPYTaxIncluded":34100,"size":"M 47 × 107 cm / L 49 × 120 cm","description":"Hug the upper curve and rest a knee over the lower one. The S shape follows your body as you lie on your side.","product":"https://lofty.co.jp/products/330","img":"img/330.webp"},{"id":"shoulder_stretch","name":"Shoulder Stretch Pillow","fill":"Neck & shoulders","priceJPYTaxIncluded":14850,"size":"","description":"The narrow centre section extends between your shoulder blades while the wider cushion supports your head and neck. Check availability before visiting.","product":"https://lofty.co.jp/products/shoulder_stretch","img":"img/shoulder_stretch.webp"},{"id":"ibk","name":"U-Shaped Body Pillow","fill":"Side sleeping","priceJPYTaxIncluded":41800,"size":"Approx. 165 × 63 cm","description":"Rest your head in the curve and hug one of the long cushions. The other rests along your back.","product":"https://lofty.co.jp/products/ibk","img":"img/ibk.webp"},{"id":"awin","name":"LOFTY × airweave Pillow","fill":"airfiber® core","priceJPYTaxIncluded":14300,"size":"60 × 40 cm","description":"A soft quilted pillow wraps around a springy airfiber® insert. Available online and at select stores.","product":"https://lofty.co.jp/products/awin","img":"img/awin.webp"},{"id":"9cell_cover","name":"9-Cell Knit Pillowcase","fill":"100% cotton","priceJPYTaxIncluded":6050,"size":"75 × 42 cm","description":"A soft knit cover shaped to fit the 9-Cell Pillow. Pick up a spare to use on laundry day.","product":"https://lofty.co.jp/products/9cell_cover","img":"img/9cell_cover.webp"}];
 const money=n=>'¥'+n.toLocaleString('en-US');
 const mainNav=$('#pages'),burger=$('.burger');
 function menu(v){mainNav.classList.toggle('open',v);burger.setAttribute('aria-expanded',v);$('use',burger).setAttribute('href',v?'#close':'#menu')}
@@ -439,9 +445,9 @@ function selectFill(i){
 function viewModel(m){
   $('.large-product img',model).src=m.img;
   $('.large-product img',model).alt=m.name+', '+m.fill;
-  $('.eyebrow',model).textContent='5-Cell · '+m.id.toUpperCase();
-  $('#modeltitle').textContent=m.short;
-  $('.model-info',model).textContent=m.fill+' · '+m.size+'. '+m.description;
+  $('.eyebrow',model).textContent=m.fill;
+  $('#modeltitle').textContent=m.name;
+  $('.model-info',model).textContent=m.description+(m.size?' Size: '+m.size+'.':'');
   $('.model-price',model).textContent=money(m.priceJPYTaxIncluded)+' including tax';
   $('.official',model).href=m.product;model.showModal();
 }
@@ -452,8 +458,8 @@ models.forEach((m,i)=>{
     b.innerHTML='<img alt="" src="'+m.img+'"><span>'+m.fill.split(' ×')[0]+'</span>';
     b.onclick=()=>selectFill(i);variants.append(b)
   }else{
-    m.short=m.name.includes('·')?m.name.split(' · ')[1]:m.fill;
-    b.innerHTML='<span class="tile"><img alt="" src="'+m.img+'"></span><b>'+m.short+'</b><small>'+money(m.priceJPYTaxIncluded)+'</small>';
+    b.setAttribute('aria-haspopup','dialog');
+    b.innerHTML='<span class="tile" data-sku="'+m.id+'"><img alt="" src="'+m.img+'"></span><b>'+m.name+'</b><small>'+money(m.priceJPYTaxIncluded)+'</small>';
     b.onclick=()=>viewModel(m);rail.append(b)
   }
 });
@@ -626,7 +632,7 @@ const faq=[
   ['How do I put it back together?', 'Use your photo of the layout. Put the two side groups on the outside and the three smaller groups down the middle. Retie the cushions, return the inserts to their original pockets and close the cover. Follow the instructions supplied with your model.']
  ],
  [
-  ['Do I need to book a fitting?', 'Walk-ins depend on staff availability. Allow more time than the one-minute neck check to try pillows. For an online appointment, check the store page at least two days ahead. For today or tomorrow, call the store. <a href="#stores">Find your store</a>'],
+  ['Do I need to book a fitting?', 'No appointment needed for a neck measurement at these four stores. You may need to wait if a specialist is busy. Allow extra time to try pillows. If you prefer to book ahead, visit the store page or call the counter. <a href="#stores">Find your store</a>'],
   ['Can I get help in English?', 'English support varies by counter and shift. Call ahead to check availability or show the specialist the pillow and filling you like on this page.'],
   ['Can visitors shop tax-free?', 'Bring your original passport and ask the department store about eligibility and its refund process before paying. Follow the store’s instructions for any departure checks.']
  ],
