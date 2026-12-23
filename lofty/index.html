@@ -310,7 +310,8 @@ footer .wrap{gap:16px;flex-wrap:wrap;font-size:11px}footer .logo{width:76px}
 #shell{position:absolute;z-index:4;aspect-ratio:2;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;opacity:0}
 #shell .zip-view{display:block;width:100%;height:100%;overflow:visible;stroke:none;stroke-linecap:round;stroke-linejoin:round;fill:none}
 #turnover{filter:contrast(1.06) brightness(.986) drop-shadow(1px 8px 7px #45362940)}
-#pull{filter:drop-shadow(1px 3px 2px #44362773)}
+#pull{filter:drop-shadow(.45px .85px .7px #2c261f94) drop-shadow(.9px 3px 2.25px #433f374d)}
+#cuff{filter:blur(1.6px)}
 #zipEdge,#bottomTape,#cuff,#pull{opacity:0}
 #story .note{font-size:clamp(21px,min(2.5vw,3.75vh),38px)}
 #story .note small{max-width:25ch}
@@ -393,44 +394,49 @@ footer .wrap{gap:16px;flex-wrap:wrap;font-size:11px}footer .logo{width:76px}
       <svg class="zip-view" viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <clipPath id="flap"><path id="fabric" d="M0 0H1000V500H0Z"/></clipPath>
-          <linearGradient id="brushed" x2=".15" y2="1">
-            <stop stop-color="#fefdf9"/><stop offset=".25" stop-color="#e2dacb"/><stop offset=".45" stop-color="#9c958c"/><stop offset=".68" stop-color="#ddd6ca"/><stop offset="1" stop-color="#fcf9f0"/>
+          <image id="zipPhoto" href="img/pull.webp" width="1086" height="1448" preserveAspectRatio="none"/>
+          <!-- Both movable parts share the pivot of the same macro image. -->
+          <clipPath id="housing"><path d="M0 0H1086V458H655V449H495V458H438L422 520H0Z"/></clipPath>
+          <clipPath id="tabCut"><path d="M441 402Q437 290 497 275L502 466H653L660 276Q716 290 714 392L720 466H920V1448H250V522H435L439 463Z"/></clipPath>
+          <linearGradient id="tapeLight" x1="0" y1="0" x2="1" y2=".1">
+            <stop stop-color="#d1ceca"/><stop offset=".16" stop-color="#fcfaf7"/><stop offset=".48" stop-color="#e8e6e1"/>
+            <stop offset=".77" stop-color="#f9f8f5"/><stop offset="1" stop-color="#bbb9b6"/>
           </linearGradient>
-          <linearGradient id="brass" x2="1" y2=".35">
-            <stop stop-color="#8b7359"/><stop offset=".18" stop-color="#fff2d4"/><stop offset=".45" stop-color="#d5b88b"/><stop offset=".74" stop-color="#b19774"/><stop offset="1" stop-color="#fff5df"/>
-          </linearGradient>
+          <path id="lowerCoil"/><path id="upperCoil"/>
         </defs>
-        <g id="bottomTape" fill="none">
-          <path class="track lower" stroke="#7e766b" opacity=".55" stroke-width="5.6"/>
-          <path class="track lower" stroke="#e4dfd6" stroke-width="4.2"/>
-          <path class="track lower" stroke="#998f81" stroke-width="2.9" stroke-dasharray=".8 3.3"/>
+        <g id="bottomTape">
+          <path class="track lower" stroke="#49423e" opacity=".32" stroke-width="7.6" transform="translate(0 1.35)"/>
+          <path class="track lower" stroke="url(#tapeLight)" stroke-width="6.7" transform="translate(0 .85)"/>
+          <path class="track lower" stroke="#807b74" opacity=".65" stroke-width="2.8"/>
+          <use href="#lowerCoil" stroke="#746e65" stroke-width="2.05" opacity=".54" transform="translate(.25 .45)"/>
+          <use href="#lowerCoil" stroke="url(#tapeLight)" stroke-width="1.8"/>
+          <use href="#lowerCoil" stroke="#fff" stroke-width=".74" opacity=".83" transform="translate(-.18 -.28)"/>
         </g>
         <g id="turnover">
           <g clip-path="url(#flap)"><image width="1000" height="500" href="img/DF9D.webp" preserveAspectRatio="none"/></g>
           <g id="zipEdge">
-            <path class="track upper" stroke="#524336" stroke-width="5" opacity=".56" transform="translate(0 2)"/>
-            <path class="track upper" stroke="#f9f7f2" stroke-width="4" transform="translate(0 -1)"/>
-            <path class="track upper" stroke="#988975" stroke-dasharray=".9 3.2" stroke-width="3" stroke-dashoffset="-2"/>
+            <path class="track upper" stroke="#6b6760" stroke-width="6" opacity=".3" transform="translate(0 -1.35)"/>
+            <path class="track upper" stroke="url(#tapeLight)" stroke-width="5.5" transform="translate(0 -1.5)"/>
+            <path class="track upper" stroke="#948e84" opacity=".54" stroke-width="2.25"/>
+            <use href="#upperCoil" stroke="#665e54" stroke-width="2.1" opacity=".52" transform="translate(.25 .44)"/>
+            <use href="#upperCoil" stroke="url(#tapeLight)" stroke-width="1.82"/>
+            <use href="#upperCoil" stroke="#fff" stroke-width=".72" opacity=".86" transform="translate(-.17 -.29)"/>
           </g>
           <g id="cuff">
-            <path class="track upper" stroke="#aca59b" stroke-width="26"/>
-            <path class="track upper" stroke="#dad6d1" stroke-width="24" transform="translate(0 -1)"/>
-            <path class="track upper" stroke="#e7e5e2" stroke-width="20" transform="translate(0 -3)"/>
-            <path class="track upper" stroke="#f6f6f6" stroke-width="15" transform="translate(0 -5)"/>
-            <path class="track upper" stroke="#fff" stroke-width="4" opacity=".72" transform="translate(0 -9)"/>
-            <path class="track upper" stroke="#a89c8b" stroke-width="1.6" stroke-dasharray="1 3" transform="translate(0 8)"/>
+            <path class="track upper" stroke="#807e7a" stroke-width="17" opacity=".38" transform="translate(0 -1)"/>
+            <path class="track upper" stroke="#d7d5d2" stroke-width="16" transform="translate(0 -2)"/>
+            <path class="track upper" stroke="url(#tapeLight)" stroke-width="13" transform="translate(0 -3.5)"/>
+            <path class="track upper" stroke="#fff" stroke-width="7" opacity=".45" transform="translate(0 -5)"/>
           </g>
         </g>
         <g id="pull">
-          <g id="slider">
-            <path d="M-15-6Q-16-10-10-10L11-8Q15-7 15-4V5Q15 8 10 9L-9 11Q-15 11-15 6Z" fill="url(#brushed)" stroke="#796f63" stroke-width="1.3"/>
-            <path d="M-11-7L12-5M-11 7L12 5" stroke="#fffefa" stroke-width="1.5"/>
-            <rect x="-7" y="-6" width="15" height="12" rx="4" fill="url(#brass)" stroke="#7b705d" stroke-width="1.6"/>
-          </g>
-          <g id="handle">
-            <path d="M-4-3Q0-6 4-3L9 39Q10 45 5 46H-5Q-10 45-9 39ZM-3.5 21L-4.7 38Q-5 41-2 41H2Q5 41 4.7 38L3.5 21Z" fill="url(#brass)" fill-rule="evenodd" stroke="#746249" stroke-width="1.3"/>
-            <path d="M-3 4L-7 39" stroke="white" stroke-width="1.1" opacity=".86"/>
-            <path d="M0-5V4" stroke="#74614c" stroke-width="7"/><path d="M0-5V4" stroke="url(#brushed)" stroke-width="5"/>
+          <g transform="scale(.041)">
+            <g id="slider">
+              <g transform="translate(-577 -300)" clip-path="url(#housing)"><use href="#zipPhoto"/></g>
+            </g>
+            <g id="handle">
+              <g transform="translate(-577 -342)" clip-path="url(#tabCut)"><use href="#zipPhoto"/></g>
+            </g>
           </g>
         </g>
       </svg>
@@ -655,48 +661,83 @@ function showScene(i){
  if(i!==2 && pieces.includes(document.activeElement))choices[i].focus({preventScroll:true});
  size();
 }
-// The outer seam is an illustration registered to the angle of the closed product photo.
+// Match the mesh seam to the product photo. Sample by distance so the pitch of
+// the coils and the slider speed stay constant around the two rounded corners.
 const shell=$('#shell'), seamTop=$$('.track.upper'), seamBottom=$$('.track.lower');
 const seam=[[80,278],[86,311],[103,345],[132,372],[168,389],[209,396],[252,398],[295,397],[337,397],[377,400],[417,409],[458,422],[498,438],[540,453],[582,465],[625,473],[667,475],[706,469],[742,455],[776,435],[809,406],[838,374],[863,339],[885,303],[902,265],[913,226],[916,191]];
-function contour(points){
- let d='M'+points[0].join(' ');
+function measure(points){
+ const line=[[...points[0],0]];
  for(let i=1;i<points.length;i++){
-  const a=points[i-1],b=points[i],u=points[i-2]||a,v=points[i+1]||b;
-  const xy=k=>Math.round(k*10)/10;
-  d+='C'+xy(a[0]+(b[0]-u[0])/6)+' '+xy(a[1]+(b[1]-u[1])/6)+' '+xy(b[0]-(v[0]-a[0])/6)+' '+xy(b[1]-(v[1]-a[1])/6)+' '+b[0]+' '+b[1];
+   const a=points[i-1],b=points[i],u=points[i-2]||a,v=points[i+1]||b;
+   for(let j=1;j<=16;j++){
+     const t=j/16,s=1-t;
+     const at=k=>mix(a[k],b[k],ease(t))+.5*s*t*(s*(b[k]-u[k])-t*(v[k]-a[k]));
+     const x=at(0),y=at(1),prev=line[line.length-1];
+     line.push([x,y,prev[2]+Math.hypot(x-prev[0],y-prev[1])]);
+   }
+ }
+ const length=line[line.length-1][2],count=Math.round(length/3.85)*2;
+ let k=1;
+ return Array.from({length:count+1},(_,i)=>{
+   const s=i*length/count;
+   while(k<line.length-1&&line[k][2]<s)k++;
+   const a=line[k-1],b=line[k],t=(s-a[2])/(b[2]-a[2]);
+   return [mix(a[0],b[0],t),mix(a[1],b[1],t),s];
+ });
+}
+const zipRail=measure(seam),lastTooth=zipRail.length-1,zipLength=zipRail[lastTooth][2];
+const xy=(x,y)=>Math.round(10*x)/10+' '+Math.round(10*y)/10;
+const edgePath=line=>'M'+line.map(([x,y])=>xy(x,y)).join('L');
+// Each row loops in toward the centre between the loops of the opposite row.
+function coils(line,side){
+ let d='';
+ for(let i=side>0?1:2;i<lastTooth;i+=2){
+   const a=line[i-1],b=line[i+1],[x,y]=line[i];
+   const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;
+   const at=(u,n)=>xy(x+(u*dx-side*n*dy)/l,y+(u*dy+side*n*dx)/l);
+   d+='M'+at(-.87,2.32)+'Q'+at(-.98,-.36)+' '+at(.04,-.39)+'T'+at(.82,2.22);
  }
  return d;
 }
-const fixedTape=contour(seam);
+const fixedTape=edgePath(zipRail);
 seamBottom.forEach(path=>path.setAttribute('d',fixedTape));
+$('#lowerCoil').setAttribute('d',coils(zipRail,1));
+const zipperPull=$('#pull'),bodyMetal=$('#slider'),tabMetal=$('#handle');
 function unzip(p,width){
- const zipped=anim(.026,.232,p),roll=anim(.215,.363,p),fade=anim(.295,.361,p);
- const seamAlpha=anim(.003,.048,p),start=anim(.002,.031,p);
- const pullAt=zipped*(seam.length-1);
- const flap=seam.map(([x,y],i)=>{
-   const t=i/(seam.length-1),opened=anim(-.018,.235,zipped-t);
-   const gap=opened*(18+44*Math.sin(t*Math.PI));
-   const xx=mix(x,205+t*589,roll);
-   const yy=mix(y-gap,57+20*Math.cos(t*7+2.1)-28*Math.sin(t*3.15)+t*44,roll)-26*roll*(1-roll)*Math.sin(t*5);
-   return [Math.round(xx*10)/10,Math.round(yy*10)/10];
+ const travel=anim(.026,.23,p),roll=anim(.248,.362,p),fade=anim(.301,.362,p);
+ const alpha=anim(.004,.044,p),scale=Math.min(1.55,Math.max(1,685/Math.max(1,width)));
+ const s=travel*zipLength;
+ const flap=zipRail.map(([x,y,d])=>{
+   const t=d/zipLength,behind=s-d;
+   // Both rows still meet under the nose. Only the fabric leaving the
+   // back of the slider can lift, and it remains attached at the corners.
+   const slack=anim(0,74,d)*(anim(4*scale,82,behind)*3.1+anim(9*scale,218,behind)*(10+46*Math.sin(Math.PI*t)));
+   const xx=mix(x+slack*.38*Math.cos(t*Math.PI),205+t*589,roll);
+   const yy=mix(y-slack,57+20*Math.cos(t*7+2.1)-28*Math.sin(t*3.15)+t*44,roll)-26*roll*(1-roll)*Math.sin(t*5);
+   return [xx,yy];
  });
- const d=contour(flap);
- const final=flap[flap.length-1];
- $('#fabric').setAttribute('d',d+'L1000 '+final[1]+'V-10H0V'+flap[0][1]+'Z');
+ const d=edgePath(flap);
+ $('#fabric').setAttribute('d',d+'L1000 '+flap[lastTooth][1]+'V-10H0V'+flap[0][1]+'Z');
  seamTop.forEach(path=>path.setAttribute('d',d));
- $('#zipEdge').style.opacity=seamAlpha*(1-anim(.24,.29,p));
- $('#bottomTape').style.opacity=seamAlpha*(1-anim(.236,.31,p));
- $('#cuff').style.opacity=anim(.224,.28,p);
+ if(p<.283)$('#upperCoil').setAttribute('d',coils(flap,-1));
+ $('#zipEdge').style.opacity=alpha*(1-anim(.249,.283,p));
+ $('#bottomTape').style.opacity=alpha*(1-anim(.244,.307,p));
+ $('#cuff').style.opacity=anim(.254,.292,p);
  $('#turnover').style.opacity=1-fade;
- const k=Math.min(seam.length-2,Math.floor(pullAt)),f=pullAt-k;
- const at=dim=>mix(seam[k][dim],seam[k+1][dim],f);
- const angle=(a,b)=>Math.atan2(seam[b][1]-seam[a][1],seam[b][0]-seam[a][0])*180/Math.PI;
- const r=mix(angle(Math.max(0,k-1),k+1),angle(k,Math.min(k+2,seam.length-1)),f);
- const scale=Math.min(1.68,Math.max(1,690/width));
- $('#pull').setAttribute('transform','translate('+at(0)+' '+at(1)+') scale('+scale+')');
- $('#slider').setAttribute('transform','rotate('+r+')');
- $('#handle').setAttribute('transform','rotate('+(-32-8*Math.sin(zipped*Math.PI*2)+r*.24)+')');
- $('#pull').style.opacity=start*(1-anim(.23,.26,p));
+ const along=q=>{
+   const z=clip(q/zipLength)*lastTooth,i=Math.min(lastTooth-1,Math.floor(z));
+   return [0,1].map(k=>mix(zipRail[i][k],zipRail[i+1][k],z-i));
+ };
+ const [x,y]=along(s),a=along(s-12),b=along(s+12);
+ const tilt=Math.atan2(b[1]-a[1],b[0]-a[0]),deg=tilt*180/Math.PI;
+ const front=Math.cos(tilt),speed=Math.sin(Math.PI*clip((p-.026)/.204));
+ const pivotX=-42*Math.sin(tilt),pivotY=42*front;
+ const swing=deg*.24-speed*(18+4*Math.sin(11.4*travel))+.8*Math.sin(31*travel)*speed;
+ zipperPull.setAttribute('transform','translate('+x+' '+y+') scale('+scale+')');
+ bodyMetal.setAttribute('transform','rotate('+deg+') scale('+(1-.12*(1-front))+' 1)');
+ tabMetal.setAttribute('transform','translate('+pivotX+' '+pivotY+') rotate('+swing+') scale(1 '+(.72+.28*front)+')');
+ tabMetal.style.filter='brightness('+(.91+.16*front+.16*Math.cos(tilt*3+.3))+')';
+ zipperPull.style.opacity=anim(.002,.026,p)*(1-anim(.229,.248,p));
 }
 function paint(p){
  p=clip(p);
@@ -768,8 +809,8 @@ function playOpening(){
  function frame(now){
    if(token!==playId)return;
    if(t0==null)t0=now;
-   const f=clip((now-t0)/2650);
-   const p=targets[1]*f;
+   const f=clip((now-t0)/3550);
+   const p=f<.60?.4*f:mix(.24,targets[1],(f-.60)/.4);
    window.scrollTo({top:start+viewport.travel*p,behavior:'instant'});
    paint(p);
    if(f<1)requestAnimationFrame(frame);
