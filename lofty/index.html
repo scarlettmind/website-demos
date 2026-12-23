@@ -180,7 +180,8 @@ footer .wrap{gap:16px;flex-wrap:wrap;font-size:11px}footer .logo{width:76px}
 #floater,.plane,.note{position:absolute;left:50%;top:50%;width:min(69vw,101vh);transform-origin:center;transform:translate(-50%,-50%);pointer-events:none}
 #floater{z-index:5}
 #floater:before{content:"";position:absolute;height:17%;width:75%;bottom:-2%;left:14%;border-radius:50%;background:#5c554c45;filter:blur(clamp(12px,2.2vh,33px));transform:rotate(1deg)}
-#floater img{filter:contrast(1.06) brightness(.986) drop-shadow(0 13px 13px #4f483d1f)}
+#floater img{filter:contrast(1.06) brightness(.986)}
+#floater .cast{filter:drop-shadow(0 13px 13px #4f483d1f)}
 .plane{opacity:0;backface-visibility:hidden}
 #cushions{z-index:2;filter:drop-shadow(0 8px 1px #c9c1b6) drop-shadow(0 20px 13px #52443342)}
 #base{z-index:1;aspect-ratio:810 / 476}
@@ -378,7 +379,7 @@ footer .wrap{gap:16px;flex-wrap:wrap;font-size:11px}footer .logo{width:76px}
   </div>
   <div class="studio">
     <div id="floater">
-      <img alt="The LOFTY 9-Cell Pillow inside its white zippered mesh cover" width="1750" height="875" src="img/DF9D.webp" fetchpriority="high" draggable="false">
+      <div class="cast"><img alt="The LOFTY 9-Cell Pillow inside its white zippered mesh cover" width="1750" height="875" src="img/DF9D.webp" fetchpriority="high" draggable="false"></div>
     </div>
     <div class="plane" id="base">
       <div id="supports" role="group" aria-label="Bottom layer of five removable airfiber inserts" inert>
@@ -767,7 +768,7 @@ function paint(p){
  if(p>0&&p<.37)unzip(p,startW);
  // Conceal the rear edge of the filling until the cover folds over the back.
  core.style.clipPath=p>.02&&p<.344?'inset('+(20*(1-anim(.29,.344,p)))+'% 0 0 0)':'none';
- floater.style.maskImage=p>.055&&p<.368?'linear-gradient(transparent 9%,black 37%)':'none';
+ $('#floater img').style.maskImage=p>.055&&p<.368?'linear-gradient(transparent 9%,black 37%)':'none';
 
  pos(core,cutW,x,cutY-stackW*.19*away,0,0,anim(.038,.12,p)*(1-away));
  pos(base,mix(cutW,editW,out),mix(x,w*.5,out),mix(mix(cutY,baseY,apart),midY-(shelf?.109:.038)*editW,out),0,0,anim(.357,.434,p));
