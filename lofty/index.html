@@ -182,7 +182,6 @@ footer .wrap{gap:16px;flex-wrap:wrap;font-size:11px}footer .logo{width:76px}
 #floater:before{content:"";position:absolute;height:17%;width:75%;bottom:-2%;left:14%;border-radius:50%;background:#5c554c45;filter:blur(clamp(12px,2.2vh,33px));transform:rotate(1deg)}
 #floater img{filter:contrast(1.06) brightness(.986) drop-shadow(0 13px 13px #4f483d1f)}
 .plane{opacity:0;backface-visibility:hidden}
-#mesh{z-index:3;filter:contrast(1.08) drop-shadow(0 4px 1px #c5c4c1) drop-shadow(0 16px 11px #665a4930)}
 #cushions{z-index:2;filter:drop-shadow(0 8px 1px #c9c1b6) drop-shadow(0 20px 13px #52443342)}
 #base{z-index:1;aspect-ratio:810 / 476}
 .note{opacity:0;display:flex;align-items:center;gap:clamp(8px,1vw,20px);position:absolute;width:max-content;text-align:left;font:normal clamp(18px,1.55vw,28px)/1.16 var(--serif);letter-spacing:-.018em;white-space:nowrap;z-index:6;min-height:42px;transform:translateY(-50%)}
@@ -262,9 +261,8 @@ footer .wrap{gap:16px;flex-wrap:wrap;font-size:11px}footer .logo{width:76px}
 @media(max-height:490px) and (max-width:560px){.hints{display:none}}
 
 
-/* Registered photographic layers. The camera perspective belongs to the artwork. */
+/* Product photos share a fixed camera angle. */
 .showroom{background:radial-gradient(ellipse at 45% 35%,#f5f3ee,#e8e4de 68%,#dfdad3)}
-#mesh{filter:drop-shadow(-2px 11px 9px #55473522)}
 #cushions{filter:drop-shadow(0 11px 10px #4d382928)}
 #base{aspect-ratio:1122/362}
 #base::before{content:"";position:absolute;left:13%;right:14%;height:16%;bottom:-6%;background:radial-gradient(closest-side,#5743322b,transparent);filter:blur(5px);z-index:-1}
@@ -308,6 +306,49 @@ footer .wrap{gap:16px;flex-wrap:wrap;font-size:11px}footer .logo{width:76px}
 #fitting strong{display:block;margin-bottom:3px}
 @media(max-width:720px){#nearest{padding:0 11px}.option b{min-height:2.7em}.tile:after{right:6px;bottom:6px}}
 @media(max-width:370px){#nearest{padding:0 8px;font-size:12px}#nearest svg{width:15px}.locate{padding:0 14px 0 11px}}
+#floater{z-index:0}
+#shell{position:absolute;z-index:4;aspect-ratio:2;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;opacity:0}
+#shell .zip-view{display:block;width:100%;height:100%;overflow:visible;stroke:none;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#turnover{filter:contrast(1.06) brightness(.986) drop-shadow(1px 8px 7px #45362940)}
+#pull{filter:drop-shadow(1px 3px 2px #44362773)}
+#zipEdge,#bottomTape,#cuff,#pull{opacity:0}
+#story .note{font-size:clamp(21px,min(2.5vw,3.75vh),38px)}
+#story .note small{max-width:25ch}
+#story .note:before{width:clamp(54px,7.75vw,138px)}
+#story .console{display:flex;align-items:center;flex-direction:column}
+#story .cue.second{gap:18px}
+.cue.second button{display:flex;align-items:center;gap:6px;min-height:38px;font-size:inherit}
+.cue.second button:hover{text-decoration:underline}
+.cue.second button:hover svg{transform:none}
+.cue.second button+button{position:relative}
+.cue.second button+button:before{position:absolute;left:-10px;content:"";height:14px;border-left:1px solid #1039574f}
+#coverPhoto{width:min(92vw,670px)}
+#coverPhoto .pad{padding-block:22px 25px}
+#coverPhoto .pad p{margin-bottom:0}
+#coverPhoto .pad h3{font-size:clamp(23px,3.3vw,32px)}
+#story .choices{max-width:100%}
+#reveal-inside{cursor:pointer}
+@media(max-width:720px) and (min-height:491px){
+ #story .note{transform:translate(-50%,-50%);font:500 clamp(14px,3.7vw,17px)/1.1 'Helvetica Neue',Helvetica,sans-serif;letter-spacing:0;justify-content:center}
+ #story .note span{width:auto}
+ #story .note:before{display:none}
+ #story .note small{display:none}
+ #story .scene-head p{max-width:34ch}
+}
+@media(max-height:490px){
+ #story .console{flex-direction:row;gap:16px}
+ #story .note{font:500 clamp(12px,1.9vw,17px)/1.1 'Helvetica Neue',Helvetica,sans-serif}
+ #story .note:before{width:4vw}
+ #story .cue.second{gap:14px}
+ #story .cue.second svg{display:none}
+}
+@media(max-width:560px) and (max-height:490px){
+ #story .note{font-size:11px}
+ #story .note:before{width:3vw}
+}
+@media(prefers-reduced-motion:reduce){#story #repeat-open{display:none}.cue.second #repeat-open+button:before{display:none}}
+.static #story .console{display:none}
+
 </style>
 </head>
 <body id="top">
@@ -336,10 +377,10 @@ footer .wrap{gap:16px;flex-wrap:wrap;font-size:11px}footer .logo{width:76px}
   </div>
   <div class="studio">
     <div id="floater">
-      <img alt="The LOFTY 9-Cell Pillow in its white mesh cover" width="1750" height="875" src="img/DF9D.webp" fetchpriority="high" draggable="false">
+      <img alt="The LOFTY 9-Cell Pillow inside its white zippered mesh cover" width="1750" height="875" src="img/DF9D.webp" fetchpriority="high" draggable="false">
     </div>
     <div class="plane" id="base">
-      <div id="supports" role="group" aria-label="Five removable airfiber inserts" inert>
+      <div id="supports" role="group" aria-label="Bottom layer of five removable airfiber inserts" inert>
         <button type="button" tabindex="-1" class="pad-choice" aria-pressed="true" aria-label="1. left insert" data-name="left" style="left:5.971479500891265%;top:1.9337016574585635%;width:33.42245989304813%;height:73.48066298342542%"><img draggable="false" src="img/slice-L.webp" alt=""><svg class="pad-outline" aria-hidden="true" viewBox="67 7 375 266"><path d="M417 21 Q445 30 424 55 L261 249 Q237 280 134 251 Q61 237 91 152 Q153 11 366 12 Z" vector-effect="non-scaling-stroke"/></svg><span>1</span></button>
 <button type="button" tabindex="-1" class="pad-choice" aria-pressed="true" aria-label="2. upper middle insert" data-name="upper middle" style="left:36.63101604278074%;top:9.116022099447514%;width:32.79857397504456%;height:34.530386740331494%"><img draggable="false" src="img/slice-T.webp" alt=""><svg class="pad-outline" aria-hidden="true" viewBox="411 33 368 125"><path d="M457 54 Q460 39 480 41 L757 87 Q775 91 763 111 L737 149 Q732 157 715 151 L431 105 Q413 102 427 87 Z" vector-effect="non-scaling-stroke"/></svg><span>2</span></button>
 <button type="button" tabindex="-1" class="pad-choice" aria-pressed="true" aria-label="3. center insert" data-name="center" style="left:31.283422459893046%;top:27.07182320441989%;width:34.58110516934046%;height:37.01657458563536%"><img draggable="false" src="img/slice-M.webp" alt=""><svg class="pad-outline" aria-hidden="true" viewBox="351 98 388 134"><path d="M412 110 Q401 109 397 115 L364 153 Q359 162 369 164 L680 216 Q692 218 698 210 L722 167 Q726 158 712 156 Z" vector-effect="non-scaling-stroke"/></svg><span>3</span></button>
@@ -347,21 +388,69 @@ footer .wrap{gap:16px;flex-wrap:wrap;font-size:11px}footer .logo{width:76px}
 <button type="button" tabindex="-1" class="pad-choice" aria-pressed="true" aria-label="5. right insert" data-name="right" style="left:58.19964349376114%;top:15.469613259668508%;width:34.135472370766486%;height:80.38674033149171%"><img draggable="false" src="img/slice-R.webp" alt=""><svg class="pad-outline" aria-hidden="true" viewBox="653 56 383 291"><path d="M806 95 Q821 65 871 73 C942 84 1015 129 1015 204 C1015 280 921 323 772 334 Q641 334 677 284 Z" vector-effect="non-scaling-stroke"/></svg><span>5</span></button>
       </div>
     </div>
-    <div class="plane" id="cushions"><img src="img/slice-core.webp" width="1122" height="560" alt="Nine connected cushions with a low center and raised sides" draggable="false"></div>
-    <div class="plane" id="mesh"><img src="img/slice-mesh.webp" alt="The soft mesh cover" width="1122" height="480" draggable="false"></div>
-    <div class="note" id="coverNote"><span>Mesh cover<small>A soft, breathable surface.</small></span></div>
-    <div class="note" id="coreNote"><span>Nine cushions<small>A low center for your head and higher sides for when you turn.</small></span></div>
-    <button class="note" id="baseNote" type="button" tabindex="-1"><span>Five inserts <svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg><small>Remove an airfiber® insert to lower one area.</small></span></button>
+    <div class="plane" id="cushions"><img src="img/slice-core.webp" width="1122" height="560" alt="Top layer of nine connected cushions with a low center and raised sides" draggable="false"></div>
+    <div id="shell" aria-hidden="true">
+      <svg class="zip-view" viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <clipPath id="flap"><path id="fabric" d="M0 0H1000V500H0Z"/></clipPath>
+          <linearGradient id="brushed" x2=".15" y2="1">
+            <stop stop-color="#fefdf9"/><stop offset=".25" stop-color="#e2dacb"/><stop offset=".45" stop-color="#9c958c"/><stop offset=".68" stop-color="#ddd6ca"/><stop offset="1" stop-color="#fcf9f0"/>
+          </linearGradient>
+          <linearGradient id="brass" x2="1" y2=".35">
+            <stop stop-color="#8b7359"/><stop offset=".18" stop-color="#fff2d4"/><stop offset=".45" stop-color="#d5b88b"/><stop offset=".74" stop-color="#b19774"/><stop offset="1" stop-color="#fff5df"/>
+          </linearGradient>
+        </defs>
+        <g id="bottomTape" fill="none">
+          <path class="track lower" stroke="#7e766b" opacity=".55" stroke-width="5.6"/>
+          <path class="track lower" stroke="#e4dfd6" stroke-width="4.2"/>
+          <path class="track lower" stroke="#998f81" stroke-width="2.9" stroke-dasharray=".8 3.3"/>
+        </g>
+        <g id="turnover">
+          <g clip-path="url(#flap)"><image width="1000" height="500" href="img/DF9D.webp" preserveAspectRatio="none"/></g>
+          <g id="zipEdge">
+            <path class="track upper" stroke="#524336" stroke-width="5" opacity=".56" transform="translate(0 2)"/>
+            <path class="track upper" stroke="#f9f7f2" stroke-width="4" transform="translate(0 -1)"/>
+            <path class="track upper" stroke="#988975" stroke-dasharray=".9 3.2" stroke-width="3" stroke-dashoffset="-2"/>
+          </g>
+          <g id="cuff">
+            <path class="track upper" stroke="#aca59b" stroke-width="26"/>
+            <path class="track upper" stroke="#dad6d1" stroke-width="24" transform="translate(0 -1)"/>
+            <path class="track upper" stroke="#e7e5e2" stroke-width="20" transform="translate(0 -3)"/>
+            <path class="track upper" stroke="#f6f6f6" stroke-width="15" transform="translate(0 -5)"/>
+            <path class="track upper" stroke="#fff" stroke-width="4" opacity=".72" transform="translate(0 -9)"/>
+            <path class="track upper" stroke="#a89c8b" stroke-width="1.6" stroke-dasharray="1 3" transform="translate(0 8)"/>
+          </g>
+        </g>
+        <g id="pull">
+          <g id="slider">
+            <path d="M-15-6Q-16-10-10-10L11-8Q15-7 15-4V5Q15 8 10 9L-9 11Q-15 11-15 6Z" fill="url(#brushed)" stroke="#796f63" stroke-width="1.3"/>
+            <path d="M-11-7L12-5M-11 7L12 5" stroke="#fffefa" stroke-width="1.5"/>
+            <rect x="-7" y="-6" width="15" height="12" rx="4" fill="url(#brass)" stroke="#7b705d" stroke-width="1.6"/>
+          </g>
+          <g id="handle">
+            <path d="M-4-3Q0-6 4-3L9 39Q10 45 5 46H-5Q-10 45-9 39ZM-3.5 21L-4.7 38Q-5 41-2 41H2Q5 41 4.7 38L3.5 21Z" fill="url(#brass)" fill-rule="evenodd" stroke="#746249" stroke-width="1.3"/>
+            <path d="M-3 4L-7 39" stroke="white" stroke-width="1.1" opacity=".86"/>
+            <path d="M0-5V4" stroke="#74614c" stroke-width="7"/><path d="M0-5V4" stroke="url(#brushed)" stroke-width="5"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div class="note" id="coreNote"><span>Nine cushions<small>A low center cradles your head. Raised sides support you as you turn.</small></span></div>
+    <button class="note" id="baseNote" type="button" tabindex="-1"><span>Five inserts <svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg><small>Slide out an airfiber® insert to lower that section.</small></span></button>
   </div>
   <div class="console">
     <div class="hints">
-      <button type="button" class="cue first" id="see-layers"><svg viewBox="0 0 24 24"><path d="M12 3v17M5 13l7 7 7-7"/></svg>Scroll to see inside</button>
-      <button type="button" class="cue second" id="see-height"><svg viewBox="0 0 24 24"><path d="M12 3v17M5 13l7 7 7-7"/></svg>Try adjusting the height</button>
+      <button type="button" class="cue first" id="reveal-inside" aria-label="Unzip the cover and see inside"><svg viewBox="0 0 24 24"><path d="M12 3v17M5 13l7 7 7-7"/></svg>Scroll to unzip the cover</button>
+
+      <div class="cue second">
+        <button type="button" id="repeat-open" aria-label="Replay opening"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 1 2.5 6.2M3 5v7h7"/></svg>Replay</button>
+        <button type="button" id="show-cover" aria-haspopup="dialog" data-dialog="coverPhoto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="8" cy="9" r="2"/><path d="m3 18 5-5 3 3 5-6 6 7"/></svg>See the open cover</button>
+      </div>
       <div class="cue third"><span id="remaining" aria-live="polite">5 of 5 inserts in place</span><button type="button" id="reset-pads">Reset all</button></div>
     </div>
     <div class="choices" role="group" aria-label="Pillow views">
       <button type="button" aria-pressed="true">Pillow</button>
-      <button type="button" aria-pressed="false">Three layers</button>
+      <button type="button" aria-pressed="false">Inside</button>
       <button type="button" aria-pressed="false">Adjust height</button>
     </div>
   </div>
@@ -410,7 +499,7 @@ footer .wrap{gap:16px;flex-wrap:wrap;font-size:11px}footer .logo{width:76px}
 </section>
 <section class="wrap questions" id="faq">
 <div><div class="eyebrow">FAQ</div><h2>Good to know</h2></div>
-<div><div class="categories" role="group" aria-label="Question category"><button aria-pressed="true">Travel</button><button aria-pressed="false">In store</button><button aria-pressed="false">Pillow care</button><button aria-pressed="false">About</button></div><div class="answers"><details><summary>Can I take my pillow on the plane?</summary><p>Check your airline’s cabin bag size, weight and item limits. A pillow carried separately may count as an extra item. If in doubt, pack it inside your luggage or ask your airline before you fly.</p></details><details><summary>Will the 9-Cell fit in my suitcase?</summary><p>The assembled pillow measures 75 × 42 cm. The upper cushion comes apart in five groups, so you can use gaps in your bag. Allow extra room for the mesh cover and flat airfiber® inserts. </p></details><details><summary>How do I put it back together?</summary><p>Use your photo of the layout. Put the two side groups on the outside and the three smaller groups down the middle. Retie the cushions, return the inserts to their original pockets and close the cover. Follow the instructions supplied with your model.</p></details><details><summary>Do I need to book a fitting?</summary><p>No appointment needed for a neck measurement at these four stores. You may need to wait if a specialist is busy. Allow extra time to try pillows. If you prefer to book ahead, visit the store page or call the counter. <a href="#stores">Find your store</a></p></details><details><summary>Can I get help in English?</summary><p>English support varies by counter and shift. Call ahead to check availability or show the specialist the pillow and filling you like on this page.</p></details><details><summary>Can visitors shop tax-free?</summary><p>Bring your original passport and ask the department store about eligibility and its refund process before paying. Follow the store’s instructions for any departure checks.</p></details><details><summary>Can I wash my pillow?</summary><p>Check the care label for your specific filling. Separate the 9-Cell cover, cushion groups and inserts first. For washable parts, use the method shown on the label. Avoid twisting the filling.</p></details><details><summary>How should I dry it?</summary><p>Let washed parts dry completely in a well-ventilated spot in the shade. Keep the airfiber® inserts away from high heat. Avoid tumble dryers and heated bedding dryers.</p></details><details><summary>How do I lower the center?</summary><p>Open the cover and take the middle insert out of the base. Keep it in a safe place so you can restore the height. </p></details><details><summary>When did LOFTY start?</summary><p>LOFTY began in Japan in 1928. In 1996, it opened a specialist pillow shop where customers could have their neck measured and try a pillow fitted to them.</p></details><details><summary>What is the difference between 9-Cell and 5-Cell?</summary><p>The 9-Cell combines nine cushioned sections with five removable airfiber® inserts for adjusting height. The 5-Cell range offers five sections in several shapes, sizes and fillings. Try both on your back and side.</p></details><details><summary>Can I buy one as a gift?</summary><p>If the recipient cannot come in for a fitting, tell the specialist how they usually sleep and what pillow they use now. Ask the counter about exchanges before you buy.</p></details></div></div>
+<div><div class="categories" role="group" aria-label="Question category"><button aria-pressed="true">Travel</button><button aria-pressed="false">In store</button><button aria-pressed="false">Pillow care</button><button aria-pressed="false">About</button></div><div class="answers"><details><summary>Can I take my pillow on the plane?</summary><p>Check your airline’s cabin bag size, weight and item limits. A pillow carried separately may count as an extra item. If in doubt, pack it inside your luggage or ask your airline before you fly.</p></details><details><summary>Will the 9-Cell fit in my suitcase?</summary><p>The assembled pillow measures 75 × 42 cm. The upper cushion comes apart in five groups, so you can use gaps in your bag. Allow extra room for the mesh cover and flat airfiber® inserts. </p></details><details><summary>How do I put it back together?</summary><p>Use your photo of the layout. Put the two side groups on the outside and the three smaller groups down the middle. Retie the cushions, return the inserts to their original pockets and close the cover. Follow the instructions supplied with your model.</p></details><details><summary>Do I need to book a fitting?</summary><p>No appointment needed for a neck measurement at these four stores. You may need to wait if a specialist is busy. Allow extra time to try pillows. If you prefer to book ahead, visit the store page or call the counter. <a href="#stores">Find your store</a></p></details><details><summary>Can I get help in English?</summary><p>English support varies by counter and shift. Call ahead to check availability or show the specialist the pillow and filling you like on this page.</p></details><details><summary>Can visitors shop tax-free?</summary><p>Bring your original passport and ask the department store about eligibility and its refund process before paying. Follow the store’s instructions for any departure checks.</p></details><details><summary>Can I wash my pillow?</summary><p>Check the care label for your specific filling. Separate the 9-Cell cover, cushion groups and inserts first. For washable parts, use the method shown on the label. Avoid twisting the filling.</p></details><details><summary>How should I dry it?</summary><p>Let washed parts dry completely in a well-ventilated spot in the shade. Keep the airfiber® inserts away from high heat. Avoid tumble dryers and heated bedding dryers.</p></details><details><summary>How do I lower the center?</summary><p>Unzip the mesh cover, lift the cushions and slide the middle insert out of its pocket. Keep it in a safe place so you can restore the height. </p></details><details><summary>When did LOFTY start?</summary><p>LOFTY began in Japan in 1928. In 1996, it opened a specialist pillow shop where customers could have their neck measured and try a pillow fitted to them.</p></details><details><summary>What is the difference between 9-Cell and 5-Cell?</summary><p>A zippered mesh cover holds the two layers of the 9-Cell Pillow. Nine cushions sit above five removable airfiber® inserts. The 5-Cell range offers five sections in several shapes, sizes and fillings. Try both on your back and side.</p></details><details><summary>Can I buy one as a gift?</summary><p>If the recipient cannot come in for a fitting, tell the specialist how they usually sleep and what pillow they use now. Ask the counter about exchanges before you buy.</p></details></div></div>
 </section></main>
 <footer><div class="wrap"><a class="logo" href="#top" aria-label="Back to top"><img src="img/lofty_logo.svg" alt="LOFTY"></a><span>© LOFTY Co., Ltd.</span><a href="https://lofty.co.jp/" target="_blank" rel="noopener">LOFTY Japan</a></div></footer>
 <dialog id="pack" aria-labelledby="packtitle">
@@ -419,6 +508,12 @@ footer .wrap{gap:16px;flex-wrap:wrap;font-size:11px}footer .logo{width:76px}
 <p>Photograph the layout, unzip the cover and untie the five cushion groups. Leave the side groups joined. Pack the cover and base inserts separately, keeping the inserts flat.</p>
 <small>AI-generated packing demonstration. Suitcase sizes vary. Wrap fragile items separately and check your airline’s baggage limits.</small></div>
 </dialog>
+<dialog id="coverPhoto" aria-labelledby="coverTitle">
+<button class="x circle" aria-label="Close"><svg><use href="#close"/></svg></button>
+<img loading="lazy" src="img/9cell-open.webp" width="980" height="550" style="height:auto" alt="A 9-Cell Pillow with the mesh cover unzipped and folded back around the cushions">
+<div class="pad"><h3 id="coverTitle">One cover, two layers</h3>
+<p>Unzip the mesh cover and fold it back. The nine connected cushions sit on top. Lift them to reach the five removable airfiber® inserts underneath.</p>
+</div></dialog>
 <dialog id="fit" aria-labelledby="fittitle"><button class="x circle" aria-label="Close"><svg><use href="#close"/></svg></button>
 <div class="fit-image"><img src="img/measurement.webp" alt="A close view of the handheld gauge used to measure the curve of the neck"></div>
 <div class="pad"><h3 id="fittitle">1-Minute Pillow Fitting</h3><p><strong>No appointment needed.</strong> Please allow extra time to try pillows.</p>
@@ -516,11 +611,12 @@ geobtn.onclick=()=>{
  },fail,{timeout:9500,maximumAge:120000})
 };
 const story=$('#story'), room=$('.showroom'), studio=$('.studio'), choices=$$('.choices button'), supports=$('#supports'), pieces=$$('.pad-choice');
-const floater=$('#floater'),mesh=$('#mesh'), core=$('#cushions'),base=$('#base');
-const notes=[$('#coverNote'),$('#coreNote'),$('#baseNote')];
+const floater=$('#floater'),core=$('#cushions'),base=$('#base');
+const notes=[$('#coreNote'),$('#baseNote')];
+const shortMode=matchMedia('(max-height:490px)');
 const screens=[
  ['Japan  ·  Since 1928','The 9-Cell Pillow','Adjust the height, one section at a time.'],
- ['Inside the 9-Cell','Three layers','Five removable inserts sit beneath the nine cushions.'],
+ ['The 9-Cell Pillow','Two inner layers','One zippered mesh cover wraps around both layers.'],
  ['Inside the 9-Cell','Adjust the height','Tap any insert to lower that area. Tap again to put it back.']
 ];
 const targets=[0,.51,.91], clip=t=>Math.min(1,Math.max(0,t)), ease=t=>t*t*(3-2*t), mix=(a,b,t)=>a+(b-a)*t;
@@ -554,55 +650,136 @@ function showScene(i){
  const [k,h,d]=screens[i];
  $('#kicker').textContent=k;$('#story-name').textContent=h;$('#deck').textContent=d;
  choices.forEach((el,j)=>el.setAttribute('aria-pressed',i===j));
- notes[2].tabIndex=i===1?0:-1;
+ notes[1].tabIndex=i===1?0:-1;
  supports.inert=i!==2;pieces.forEach(button=>button.tabIndex=i===2?0:-1);
  if(i!==2 && pieces.includes(document.activeElement))choices[i].focus({preventScroll:true});
  size();
 }
-function paint(p) {
+// The outer seam is an illustration registered to the angle of the closed product photo.
+const shell=$('#shell'), seamTop=$$('.track.upper'), seamBottom=$$('.track.lower');
+const seam=[[80,278],[86,311],[103,345],[132,372],[168,389],[209,396],[252,398],[295,397],[337,397],[377,400],[417,409],[458,422],[498,438],[540,453],[582,465],[625,473],[667,475],[706,469],[742,455],[776,435],[809,406],[838,374],[863,339],[885,303],[902,265],[913,226],[916,191]];
+function contour(points){
+ let d='M'+points[0].join(' ');
+ for(let i=1;i<points.length;i++){
+  const a=points[i-1],b=points[i],u=points[i-2]||a,v=points[i+1]||b;
+  const xy=k=>Math.round(k*10)/10;
+  d+='C'+xy(a[0]+(b[0]-u[0])/6)+' '+xy(a[1]+(b[1]-u[1])/6)+' '+xy(b[0]-(v[0]-a[0])/6)+' '+xy(b[1]-(v[1]-a[1])/6)+' '+b[0]+' '+b[1];
+ }
+ return d;
+}
+const fixedTape=contour(seam);
+seamBottom.forEach(path=>path.setAttribute('d',fixedTape));
+function unzip(p,width){
+ const zipped=anim(.026,.232,p),roll=anim(.215,.363,p),fade=anim(.295,.361,p);
+ const seamAlpha=anim(.003,.048,p),start=anim(.002,.031,p);
+ const pullAt=zipped*(seam.length-1);
+ const flap=seam.map(([x,y],i)=>{
+   const t=i/(seam.length-1),opened=anim(-.018,.235,zipped-t);
+   const gap=opened*(18+44*Math.sin(t*Math.PI));
+   const xx=mix(x,205+t*589,roll);
+   const yy=mix(y-gap,57+20*Math.cos(t*7+2.1)-28*Math.sin(t*3.15)+t*44,roll)-26*roll*(1-roll)*Math.sin(t*5);
+   return [Math.round(xx*10)/10,Math.round(yy*10)/10];
+ });
+ const d=contour(flap);
+ const final=flap[flap.length-1];
+ $('#fabric').setAttribute('d',d+'L1000 '+final[1]+'V-10H0V'+flap[0][1]+'Z');
+ seamTop.forEach(path=>path.setAttribute('d',d));
+ $('#zipEdge').style.opacity=seamAlpha*(1-anim(.24,.29,p));
+ $('#bottomTape').style.opacity=seamAlpha*(1-anim(.236,.31,p));
+ $('#cuff').style.opacity=anim(.224,.28,p);
+ $('#turnover').style.opacity=1-fade;
+ const k=Math.min(seam.length-2,Math.floor(pullAt)),f=pullAt-k;
+ const at=dim=>mix(seam[k][dim],seam[k+1][dim],f);
+ const angle=(a,b)=>Math.atan2(seam[b][1]-seam[a][1],seam[b][0]-seam[a][0])*180/Math.PI;
+ const r=mix(angle(Math.max(0,k-1),k+1),angle(k,Math.min(k+2,seam.length-1)),f);
+ const scale=Math.min(1.68,Math.max(1,690/width));
+ $('#pull').setAttribute('transform','translate('+at(0)+' '+at(1)+') scale('+scale+')');
+ $('#slider').setAttribute('transform','rotate('+r+')');
+ $('#handle').setAttribute('transform','rotate('+(-32-8*Math.sin(zipped*Math.PI*2)+r*.24)+')');
+ $('#pull').style.opacity=start*(1-anim(.23,.26,p));
+}
+function paint(p){
  p=clip(p);
  if(reduced.matches)p=targets[p<.24?0:p<.76?1:2];
  if(lastProgress===p)return;
- showScene(p<.23?0:p<.76?1:2);
+ showScene(p<.25?0:p<.76?1:2);
  lastProgress=p;
-
- const {w,h,labels,shelf,editW,originY,paneH,wide}=viewport;
+ const {w,h,labels,shelf,editW}=viewport;
+ const compact=w<=720 && !shortMode.matches;
  const startW=Math.min(w*(w<=720?1.055:.74),h*1.73,1320);
- const depart=anim(.05,.15,p),lift=anim(.092,.402,p),drift=anim(.03,.396,p);
- const reveal=anim(.16,.373,p)*(1-anim(.61,.726,p));
- const upper=anim(.604,.759,p),middle=anim(.64,.795,p),out=anim(.638,.868,p);
- const available=wide?Math.max(190,paneH-$('.console').offsetHeight-12):h;
- const stackW=Math.max(1,Math.min((w-labels-(wide?w*.105:14))*1.07,available*.70,810));
- const spread=stackW*.014;
- const left=(w-labels-stackW*.805)/2+stackW*.451;
- const midX=mix(w/2,left,drift);
  const midY=h*.49;
- const centerY=wide?available*.5-originY+11:h*.5;
- const topY=centerY-stackW*.422-spread,coreY=centerY+stackW*.038,baseY=centerY+stackW*.46+spread;
- const layerW=mix(startW,stackW,drift);
- const head=wide?(1-anim(.032,.182,p)+anim(.77,.87,p)):1;
- $('.scene-head').style.opacity=head;
- $('.scene-head').style.transform='translateY('+(-14*(1-head))+'px)';
- const y1=mix(midY,topY,lift),y2=mix(midY,coreY,lift),y3=mix(midY,baseY,lift);
- pos(floater,layerW,midX,y1,0,0,1-depart);
- pos(mesh,layerW,midX,y1-stackW*.12*upper,0,0,anim(.043,.132,p)*(1-upper));
- pos(core,layerW,midX,y2-stackW*.22*middle,0,0,anim(.115,.219,p)*(1-middle));
- pos(base,mix(layerW,editW,out),mix(midX,w*.5,out),mix(y3,midY-(shelf?.109:.038)*editW,out),0,0,anim(.144,.25,p));
+ const open=anim(.32,.477,p);
+ const apart=anim(.347,.47,p),reveal=anim(.39,.481,p)*(1-anim(.635,.727,p));
+ const away=anim(.641,.785,p),out=anim(.647,.868,p);
+ const stackW=compact?Math.max(1,Math.min(w*1.015,(h-80)/.83,580)):
+   Math.max(1,Math.min((w-labels-w*.12)*1.11,h*1.09,970));
+ const centerX=compact?w/2:(w-labels+.13*stackW)*.5;
+ const centerY=h*.50;
+ const topMargin=(h-(stackW*.823+78))/2;
+ const coreY=compact?topMargin+stackW*.25:centerY-.206*stackW;
+ const baseY=compact?topMargin+stackW*.661+42:centerY+.285*stackW;
+ const x=mix(w*.5,centerX,open);
+ const cutW=mix(startW*.922,stackW,open);
+ const cutY=mix(midY-startW*.008,coreY,open);
+ pos(floater,startW,w*.5,midY,0,0,1-anim(.295,.363,p));
+ pos(shell,startW,w*.5,midY,0,0,anim(.001,.028,p)*(1-anim(.34,.368,p)));
+ if(p>0&&p<.37)unzip(p,startW);
+ // Conceal the rear edge of the filling until the cover folds over the back.
+ core.style.clipPath=p>.02&&p<.344?'inset('+(20*(1-anim(.29,.344,p)))+'% 0 0 0)':'none';
+ floater.style.clipPath=p>.05&&p<.37?'inset('+(45*anim(.05,.114,p))+'% 0 -30% 0)':'none';
+
+ pos(core,cutW,x,cutY-stackW*.19*away,0,0,anim(.038,.12,p)*(1-away));
+ pos(base,mix(cutW,editW,out),mix(x,w*.5,out),mix(mix(cutY,baseY,apart),midY-(shelf?.109:.038)*editW,out),0,0,anim(.357,.434,p));
  base.style.setProperty('--aside',anim(.79,.867,p));
  notes.forEach((n,i)=>{
-   n.style.left=(left+stackW*.34+10*(1-lift))+'px';n.style.top=([topY,coreY,baseY][i]+stackW*.01)+'px';
-   n.style.opacity=(reveal*anim(.208+i*.016,.371+i*.018,p)).toFixed(3);
+   n.style.left=(compact?centerX:centerX+stackW*.327+10*(1-apart))+'px';
+   n.style.top=(compact?topMargin+(i?stackW*.823+55:stackW*.50+13):i?baseY:coreY)+'px';
+   n.style.opacity=(reveal*anim(.377+i*.017,.46+i*.019,p)).toFixed(3);
+   n.setAttribute('aria-hidden',reveal<.45?'true':'false');
  });
+ notes[1].tabIndex=reveal>.45?0:-1;
+ const opening=p>=.034&&p<.36;
+ const phase=opening?'opening'+scene:String(scene);
+ if(room.dataset.step!==phase){
+   room.dataset.step=phase;
+   const data=opening?['Inside the 9-Cell','Unzip the cover','The mesh cover wraps around the entire pillow.']:screens[scene];
+   $('#kicker').textContent=data[0];$('#story-name').textContent=data[1];$('#deck').textContent=data[2];
+ }
 }
+
 function draw(){
- pending=false;if(!viewport)size();
+ pending=false;if(playingOpen)return;if(!viewport)size();
  paint((viewport.nav-story.getBoundingClientRect().top)/viewport.travel);
 }
 function schedule(){if(!pending){pending=true;requestAnimationFrame(draw)}}
+let playingOpen=false,playId=0;
+function stopOpening(){playingOpen=false;playId++}
 function jump(i,instant=false){
- size();
+ stopOpening();size();
  window.scrollTo({top:Math.max(0,window.scrollY+story.getBoundingClientRect().top-viewport.nav+targets[i]*viewport.travel),behavior:instant||reduced.matches?'instant':'smooth'});
 }
+function playOpening(){
+ if(reduced.matches){jump(1,true);return}
+ stopOpening();size();
+ const token=playId;let t0;
+ const start=Math.max(0,window.scrollY+story.getBoundingClientRect().top-viewport.nav);
+ playingOpen=true;
+ // Only a deliberate click starts playback. A gesture always returns control to the visitor.
+ function frame(now){
+   if(token!==playId)return;
+   if(t0==null)t0=now;
+   const f=clip((now-t0)/2650);
+   const p=targets[1]*f;
+   window.scrollTo({top:start+viewport.travel*p,behavior:'instant'});
+   paint(p);
+   if(f<1)requestAnimationFrame(frame);
+   else{playingOpen=false;schedule()}
+ }
+ requestAnimationFrame(frame)
+}
+for(const name of ['wheel','touchstart','pointerdown','keydown'])window.addEventListener(name,stopOpening,{passive:true});
+
+
 function report(){
  const count=pieces.filter(p=>p.getAttribute('aria-pressed')==='true').length;
  $('#remaining').textContent=count+' of 5 inserts in place';
@@ -613,9 +790,9 @@ function togglePad(el,present){
 }
 pieces.forEach(el=>{togglePad(el,true);el.onclick=()=>{togglePad(el,el.getAttribute('aria-pressed')!=='true');report()}});
 $('#reset-pads').onclick=()=>{pieces.forEach(p=>togglePad(p,true));report()};
-$('#see-layers').onclick=()=>jump(1);
-$('#baseNote').onclick=$('#see-height').onclick=$('#to-height').onclick=()=>jump(2);
-choices.forEach((b,i)=>b.onclick=()=>jump(i));
+$('#reveal-inside').onclick=$('#repeat-open').onclick=playOpening;
+$('#baseNote').onclick=$('#to-height').onclick=()=>jump(2);
+choices.forEach((b,i)=>b.onclick=()=>{if(i===1&&scene!==2)playOpening();else jump(i)});
 function centerDemo(){
  jump(2,true);draw();pieces.forEach(p=>togglePad(p,true));report();
  requestAnimationFrame(()=>{if(scene===2){togglePad(pieces[2],false);report()}});
