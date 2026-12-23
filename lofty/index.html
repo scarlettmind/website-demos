@@ -619,7 +619,7 @@ const screens=[
  ['The 9-Cell Pillow','Two inner layers','One zippered mesh cover wraps around both layers.'],
  ['Inside the 9-Cell','Adjust the height','Tap any insert to lower that area. Tap again to put it back.']
 ];
-const targets=[0,.51,.91], clip=t=>Math.min(1,Math.max(0,t)), ease=t=>t*t*(3-2*t), mix=(a,b,t)=>a+(b-a)*t;
+const targets=[0,.498,.91], clip=t=>Math.min(1,Math.max(0,t)), ease=t=>t*t*(3-2*t), mix=(a,b,t)=>a+(b-a)*t;
 const anim=(a,b,p)=>ease(clip((p-a)/(b-a)));
 const pos=(n,w,x,y,r,tilt,opacity,angle=0)=>{
   let s=n.style;
@@ -702,15 +702,15 @@ function paint(p){
  p=clip(p);
  if(reduced.matches)p=targets[p<.24?0:p<.76?1:2];
  if(lastProgress===p)return;
- showScene(p<.25?0:p<.76?1:2);
+ showScene(p<.36?0:p<.824?1:2);
  lastProgress=p;
  const {w,h,labels,shelf,editW}=viewport;
  const compact=w<=720 && !shortMode.matches;
  const startW=Math.min(w*(w<=720?1.055:.74),h*1.73,1320);
  const midY=h*.49;
  const open=anim(.32,.477,p);
- const apart=anim(.347,.47,p),reveal=anim(.39,.481,p)*(1-anim(.635,.727,p));
- const away=anim(.641,.785,p),out=anim(.647,.868,p);
+ const apart=anim(.347,.47,p),reveal=anim(.39,.481,p)*(1-anim(.677,.77,p));
+ const away=anim(.687,.807,p),out=anim(.698,.877,p);
  const stackW=compact?Math.max(1,Math.min(w*1.015,(h-80)/.83,580)):
    Math.max(1,Math.min((w-labels-w*.12)*1.11,h*1.09,970));
  const centerX=compact?w/2:(w-labels+.13*stackW)*.5;
@@ -726,7 +726,7 @@ function paint(p){
  if(p>0&&p<.37)unzip(p,startW);
  // Conceal the rear edge of the filling until the cover folds over the back.
  core.style.clipPath=p>.02&&p<.344?'inset('+(20*(1-anim(.29,.344,p)))+'% 0 0 0)':'none';
- floater.style.clipPath=p>.05&&p<.37?'inset('+(45*anim(.05,.114,p))+'% 0 -30% 0)':'none';
+ floater.style.maskImage=p>.055&&p<.368?'linear-gradient(transparent 9%,black 37%)':'none';
 
  pos(core,cutW,x,cutY-stackW*.19*away,0,0,anim(.038,.12,p)*(1-away));
  pos(base,mix(cutW,editW,out),mix(x,w*.5,out),mix(mix(cutY,baseY,apart),midY-(shelf?.109:.038)*editW,out),0,0,anim(.357,.434,p));
@@ -739,7 +739,7 @@ function paint(p){
  });
  notes[1].tabIndex=reveal>.45?0:-1;
  const opening=p>=.034&&p<.36;
- const phase=opening?'opening'+scene:String(scene);
+ const phase=opening?'opening':String(scene);
  if(room.dataset.step!==phase){
    room.dataset.step=phase;
    const data=opening?['Inside the 9-Cell','Unzip the cover','The mesh cover wraps around the entire pillow.']:screens[scene];
@@ -779,6 +779,9 @@ function playOpening(){
 }
 for(const name of ['wheel','touchstart','pointerdown','keydown'])window.addEventListener(name,stopOpening,{passive:true});
 
+
+// Return from the photo to the same inspection view even when dialog focus moves the viewport.
+$('#coverPhoto').onclose=()=>jump(1,true);
 
 function report(){
  const count=pieces.filter(p=>p.getAttribute('aria-pressed')==='true').length;
